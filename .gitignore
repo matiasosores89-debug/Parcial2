@@ -1,0 +1,11 @@
+node_modules/
+.env
+.prisma/
+dist/
+build/
+.coverage
+.nyc_output
+coverage/
+*.log
+.DS_Store
+Thumbs.db

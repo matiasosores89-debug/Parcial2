@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockKids - Gestión de stock profesional</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="header-logo">
+          <div class="header-logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="header-logo-text">
+            <h1>StockKids</h1>
+            <p>Gestión inteligente de stock para ropa infantil</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-nuevo-producto" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Nuevo producto
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="loading-indicator" class="loading-indicator">
+      <div class="loading-spinner"></div>
+    </div>
+
+    <div id="error-message" class="error-state hidden"></div>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Inventario de productos</h2>
+        <p class="text-muted">Gestiona eficientemente el stock de tu tienda de ropa infantil</p>
+      </div>
+
+      <div id="productos-container" class="productos-grid">
+        <!-- Los productos se insertarán aquí -->
+        <div class="empty-state">
+          <div class="empty-state-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-7M9 3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2c0 1.1-.9 2-2 2H9a2 2 0 0 1-2-2V3z"/>
+            </svg>
+          </div>
+          <h3 class="empty-state-title">No hay productos registrados</h3>
+          <p class="empty-state-description">Comienza agregando tu primer producto usando el botón de "Nuevo producto" arriba.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal para crear/editar producto -->
+  <div id="producto-modal-overlay" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Nuevo producto</h2>
+        <button id="btn-cerrar-modal" class="modal-close" aria-label="Cerrar modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="producto-form" class="needs-validation" novalidate>
+          <input type="hidden" id="producto-id">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre" class="form-label">Nombre del producto *</label>
+              <input type="text" id="nombre" class="form-input" required placeholder="Ej: Remita de algodón">
+              <div class="invalid-feedback">Por favor ingrese el nombre del producto</div>
+            </div>
+
+            <div class="form-group">
+              <label for="categoria" class="form-label">Categoría *</label>
+              <input type="text" id="categoria" class="form-input" required placeholder="Ej: Remeras, Pantalones">
+              <div class="invalid-feedback">Por favor ingrese la categoría</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="talle" class="form-label">Talle *</label>
+              <input type="text" id="talle" class="form-input" required placeholder="Ej: 0-3m, 2, 4, 6">
+              <div class="invalid-feedback">Por favor ingrese el talle</div>
+            </div>
+
+            <div class="form-group">
+              <label for="color" class="form-label">Color *</label>
+              <input type="text" id="color" class="form-input" required placeholder="Ej: Azul, Rosa, Blanco">
+              <div class="invalid-feedback">Por favor ingrese el color</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="precio" class="form-label">Precio ($) *</label>
+              <input type="number" id="precio" class="form-input" step="0.01" min="0.01" required placeholder="0.00">
+              <div class="invalid-feedback">Por favor ingrese un precio válido mayor a 0</div>
+            </div>
+
+            <div class="form-group">
+              <label for="stock" class="form-label">Stock *</label>
+              <input type="number" id="stock" class="form-input" min="0" required placeholder="0">
+              <div class="invalid-feedback">Por favor ingrese un stock válido (mayor o igual a 0)</div>
+            </div>
+          </div>
+
+          <div class="form-actions mt-6">
+            <button type="button" id="btn-cancelar-form" class="btn btn-outline">Cancelar</button>
+            <button type="submit" id="btn-guardar-producto" class="btn btn-primary ms-2">Guardar producto</button>
+          </div>
+
+          <!-- Validation feedback -->
+          <div id="form-validation-message" class="mt-4 text-center hidden"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <p>StockKids © 2026 - Sistema de gestión de stock para tiendas de ropa infantil</p>
+        <p class="text-muted mt-2">Desarrollado con tecnología moderna y principios de diseño profesional</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js" type="module"></script>
+</body>
+</html>
